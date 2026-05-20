@@ -1,0 +1,13 @@
+# {{ project_name }}
+
+Created by {{ author }}.
+
+## Features
+{% for feature in features %}
+- {{ feature }}
+{% endfor %}
+
+{% if include_tests %}
+## Testing
+Tests are included in the /tests folder.
+{% endif %}

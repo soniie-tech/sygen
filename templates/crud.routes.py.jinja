@@ -1,0 +1,40 @@
+from fastapi import APIRouter, HTTPException
+from .controller import {{ model_name }}Controller
+from typing import List
+
+"""
+{{ model_name }} Routes
+Author: {{ author }}
+"""
+
+router = APIRouter(prefix="/{{ model_name|lower }}s", tags=["{{ model_name }}s"])
+controller = {{ model_name }}Controller()
+
+
+@router.get("/", response_model=List[dict])
+async def get_all():
+    return controller.get_all()
+
+
+@router.get("/{id}", response_model=dict)
+async def get_by_id(id: int):
+    result = controller.get_by_id(id)
+    if not result:
+        raise HTTPException(status_code=404, detail="{{ model_name }} not found")
+    return result
+
+
+@router.post("/", response_model=dict)
+async def create(data: dict):
+    return controller.create(data)
+
+
+@router.put("/{id}", response_model=dict)
+async def update(id: int, data: dict):
+    return controller.update(id, data)
+
+
+@router.delete("/{id}")
+async def delete(id: int):
+    controller.delete(id)
+    return {"message": "{{ model_name }} deleted successfully"}

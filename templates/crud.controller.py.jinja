@@ -1,0 +1,29 @@
+from typing import List, Optional
+
+"""
+{{ model_name }} Controller
+Author: {{ author }}
+Handles all business logic for {{ model_name }}
+"""
+
+class {{ model_name }}Controller:
+
+    def get_all(self) -> List[dict]:
+        """Get all {{ model_name }}s"""
+        return []
+
+    def get_by_id(self, id: int) -> Optional[dict]:
+        """Get {{ model_name }} by ID"""
+        return {}
+
+    def create(self, data: dict) -> dict:
+        """Create a new {{ model_name }}"""
+        return data
+
+    def update(self, id: int, data: dict) -> dict:
+        """Update {{ model_name }} by ID"""
+        return data
+
+    def delete(self, id: int) -> bool:
+        """Delete {{ model_name }} by ID"""
+        return True

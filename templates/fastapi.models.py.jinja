@@ -1,0 +1,20 @@
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.ext.declarative import declarative_base
+from datetime import datetime
+
+Base = declarative_base()
+
+class {{ resource_name|capitalize }}Model(Base):
+    """
+    {{ resource_name|capitalize }} Database Model
+    Author: {{ author }}
+    """
+    __tablename__ = "{{ resource_name }}"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f"<{{ resource_name|capitalize }}Model id={self.id}>"

@@ -1,0 +1,39 @@
+from fastapi import APIRouter, HTTPException
+from typing import List
+from .schemas import {{ resource_name|capitalize }}Schema
+from .models import {{ resource_name|capitalize }}Model
+
+router = APIRouter(prefix="/{{ resource_name }}", tags=["{{ resource_name }}"])
+
+{% if "GET" in methods %}
+@router.get("/", response_model=List[{{ resource_name|capitalize }}Schema])
+async def get_{{ resource_name }}():
+    """Get all {{ resource_name }}"""
+    return []
+
+@router.get("/{id}", response_model={{ resource_name|capitalize }}Schema)
+async def get_{{ resource_name }}_by_id(id: int):
+    """Get {{ resource_name }} by ID"""
+    return {}
+{% endif %}
+
+{% if "POST" in methods %}
+@router.post("/", response_model={{ resource_name|capitalize }}Schema)
+async def create_{{ resource_name }}(data: {{ resource_name|capitalize }}Schema):
+    """Create new {{ resource_name }}"""
+    return data
+{% endif %}
+
+{% if "PUT" in methods %}
+@router.put("/{id}", response_model={{ resource_name|capitalize }}Schema)
+async def update_{{ resource_name }}(id: int, data: {{ resource_name|capitalize }}Schema):
+    """Update {{ resource_name }}"""
+    return data
+{% endif %}
+
+{% if "DELETE" in methods %}
+@router.delete("/{id}")
+async def delete_{{ resource_name }}(id: int):
+    """Delete {{ resource_name }}"""
+    return {"message": "Deleted successfully"}
+{% endif %}

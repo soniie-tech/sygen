@@ -1,0 +1,22 @@
+from pydantic import BaseModel, validator
+from typing import Optional
+
+"""
+{{ model_name }} Validators
+Author: {{ author }}
+"""
+
+class {{ model_name }}CreateSchema(BaseModel):
+{% for field in fields %}
+    {{ field }}: Optional[str] = None
+{% endfor %}
+
+    @validator("*", pre=True)
+    def strip_strings(cls, v):
+        if isinstance(v, str):
+            return v.strip()
+        return v
+
+
+class {{ model_name }}UpdateSchema({{ model_name }}CreateSchema):
+    pass

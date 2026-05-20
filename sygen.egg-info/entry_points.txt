@@ -1,0 +1,2 @@
+[console_scripts]
+sygen = sygen.cli:main

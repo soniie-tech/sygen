@@ -1,0 +1,19 @@
+from pydantic import BaseModel
+from typing import Optional
+from datetime import datetime
+
+class {{ resource_name|capitalize }}Base(BaseModel):
+    """Base schema for {{ resource_name|capitalize }}"""
+    name: str
+
+class {{ resource_name|capitalize }}Schema({{ resource_name|capitalize }}Base):
+    """
+    {{ resource_name|capitalize }} Schema
+    Author: {{ author }}
+    """
+    id: Optional[int] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True

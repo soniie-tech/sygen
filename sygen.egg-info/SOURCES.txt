@@ -1,0 +1,12 @@
+README.md
+setup.py
+sygen/__init__.py
+sygen/cli.py
+sygen/commands.py
+sygen/generator.py
+sygen.egg-info/PKG-INFO
+sygen.egg-info/SOURCES.txt
+sygen.egg-info/dependency_links.txt
+sygen.egg-info/entry_points.txt
+sygen.egg-info/requires.txt
+sygen.egg-info/top_level.txt

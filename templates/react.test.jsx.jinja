@@ -1,0 +1,19 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import {{ component_name }} from './{{ component_name }}';
+
+/**
+ * Tests for {{ component_name }}
+ * Author: {{ author }}
+ */
+describe('{{ component_name }}', () => {
+  test('renders {{ component_name }} correctly', () => {
+    render(<{{ component_name }} />);
+  });
+
+{% for prop in props %}
+  test('handles {{ prop }} prop', () => {
+    render(<{{ component_name }} {{ prop }}="test" />);
+  });
+{% endfor %}
+});
